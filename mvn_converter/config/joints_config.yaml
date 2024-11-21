@@ -1,0 +1,74 @@
+/**:
+  ros__parameters:
+    joints: ["j00", "j01", "j02", "j03", "j04", "j05", "j06", "j07", "j08", "j09",
+             "j10", "j11", "j12", "j13", "j14", "j15", "j16", "j17", "j18", "j19",
+             "j20", "j21", "j22"]
+    j00:
+      id: 1
+      name: jPelvis
+    j01:
+      id: 2
+      name: jL5S1
+    j02:
+      id: 3
+      name: jL4L3
+    j03:
+      id: 4
+      name: jL1T12
+    j04:
+      id: 5
+      name: jT9T8
+    j05:
+      id: 6
+      name: jT1C7
+    j06:
+      id: 7
+      name: jC1Head
+    j07:
+      id: 8
+      name: jRightC7Shoulder
+    j08:
+      id: 9
+      name: jRightShoulder
+    j09:
+      id: 10
+      name: jRightElbow
+    j10:
+      id: 11
+      name: jRightWrist
+    j11:
+      id: 12
+      name: jLeftC7Shoulder
+    j12:
+      id: 13
+      name: jLeftShoulder
+    j13:
+      id: 14
+      name: jLeftElbow
+    j14:
+      id: 15
+      name: jLeftWrist
+    j15:
+      id: 16
+      name: jRightHip
+    j16:
+      id: 17
+      name: jRightKnee
+    j17:
+      id: 18
+      name: jRightAnkle
+    j18:
+      id: 19
+      name: jRightBallFoot
+    j19:
+      id: 20
+      name: jLeftHip
+    j20:
+      id: 21
+      name: jLeftKnee
+    j21:
+      id: 22
+      name: jLeftAnkle
+    j22:
+      id: 23
+      name: jLeftBallFoot

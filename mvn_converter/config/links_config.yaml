@@ -1,0 +1,167 @@
+/**:
+  ros__parameters:
+    links: ["l00", "l01", "l02", "l03", "l04", "l05", "l06", "l07", "l08", "l09",
+            "l10", "l11", "l12", "l13", "l14", "l15", "l16", "l17", "l18", "l19",
+            "l20", "l21", "l22", "l23", "l24", "l25", "l26"]
+    l00:
+      id: 1
+      name: Pelvis
+      parent_joint_id: 1
+      child_joint_id: 2
+      has_orientation: true
+    l01:
+      id: 2
+      name: L5
+      parent_joint_id: 2
+      child_joint_id: 3
+      has_orientation: true
+    l02:
+      id: 3
+      name: L3
+      parent_joint_id: 3
+      child_joint_id: 4
+      has_orientation: true
+    l03:
+      id: 4
+      name: T12
+      parent_joint_id: 4
+      child_joint_id: 5
+      has_orientation: true
+    l04:
+      id: 5
+      name: T8
+      parent_joint_id: 5
+      child_joint_id: 6
+      has_orientation: true
+    l05:
+      id: 6
+      name: Neck
+      parent_joint_id: 6
+      child_joint_id: 7
+      has_orientation: true
+    l06:
+      id: 7
+      name: Head
+      parent_joint_id: 7
+      child_joint_id: -1
+      has_orientation: true
+    l07:
+      id: 8
+      name: RightShoulder
+      parent_joint_id: 8
+      child_joint_id: 9
+      has_orientation: true
+    l08:
+      id: 9
+      name: RightUpperArm
+      parent_joint_id: 9
+      child_joint_id: 10
+      has_orientation: true
+    l09:
+      id: 10
+      name: RightForearm
+      parent_joint_id: 10
+      child_joint_id: 11
+      has_orientation: true
+    l10:
+      id: 11
+      name: RightHand
+      parent_joint_id: 11
+      child_joint_id: -1
+      has_orientation: true
+    l11:
+      id: 12
+      name: LeftShoulder
+      parent_joint_id: 12
+      child_joint_id: 13
+      has_orientation: true
+    l12:
+      id: 13
+      name: LeftUpperArm
+      parent_joint_id: 13
+      child_joint_id: 14
+      has_orientation: true
+    l13:
+      id: 14
+      name: LeftForearm
+      parent_joint_id: 14
+      child_joint_id: 15
+      has_orientation: true
+    l14:
+      id: 15
+      name: LeftHand
+      parent_joint_id: 15
+      child_joint_id: -1
+      has_orientation: true
+    l15:
+      id: 16
+      name: RightUpperLeg
+      parent_joint_id: 16
+      child_joint_id: 17
+      has_orientation: true
+    l16:
+      id: 17
+      name: RightLowerLeg
+      parent_joint_id: 17
+      child_joint_id: 18
+      has_orientation: true
+    l17:
+      id: 18
+      name: RightFoot
+      parent_joint_id: 18
+      child_joint_id: 19
+      has_orientation: true
+    l18:
+      id: 19
+      name: RightToe
+      parent_joint_id: 19
+      child_joint_id: -1
+      has_orientation: true
+    l19:
+      id: 20
+      name: LeftUpperLeg
+      parent_joint_id: 20
+      child_joint_id: 21
+      has_orientation: true
+    l20:
+      id: 21
+      name: LeftLowerLeg
+      parent_joint_id: 21
+      child_joint_id: 22
+      has_orientation: true
+    l21:
+      id: 22
+      name: LeftFoot
+      parent_joint_id: 22
+      child_joint_id: 23
+      has_orientation: true
+    l22:
+      id: 23
+      name: LeftToe
+      parent_joint_id: 23
+      child_joint_id: -1
+      has_orientation: true
+    l23:
+      id: 24
+      name: PelvisRightHip
+      parent_joint_id: 1
+      child_joint_id: 16
+      has_orientation: false
+    l24:
+      id: 25
+      name: PelvisLeftHip
+      parent_joint_id: 1
+      child_joint_id: 20
+      has_orientation: false
+    l25:
+      id: 26
+      name: T9T8RightC7Shoulder
+      parent_joint_id: 5
+      child_joint_id: 8
+      has_orientation: false
+    l26:
+      id: 27
+      name: T9T8LeftC7Shoulder
+      parent_joint_id: 5
+      child_joint_id: 12
+      has_orientation: false
