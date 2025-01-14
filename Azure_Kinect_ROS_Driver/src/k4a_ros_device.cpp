@@ -14,7 +14,11 @@
 // Library headers
 //
 #include <angles/angles.h>
+#ifdef cv_bridge_HPP
 #include <cv_bridge/cv_bridge.hpp>
+#else
+#include <cv_bridge/cv_bridge.h>
+#endif
 #include <k4a/k4a.h>
 #include <sensor_msgs/distortion_models.hpp>
 #include <sensor_msgs/image_encodings.hpp>
