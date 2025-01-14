@@ -11,8 +11,8 @@
 // Custom external packages dependencies
 #include "hiros_skeleton_msgs/msg/stamped_skeleton.hpp"
 #include "skeletons/types.h"
+#include "xsens_mvn_driver/msg/angular_segment_kinematics.hpp"
 #include "xsens_mvn_driver/msg/linear_segment_kinematics.hpp"
-#include "xsens_mvn_driver/msg/tracker_kinematics.hpp"
 
 #define BASH_MSG_RESET "\033[0m"
 #define BASH_MSG_GREEN "\033[32m"
@@ -31,16 +31,13 @@ class Converter : public rclcpp::Node {
     std::string name{};
     int parent_joint_id{};
     int child_joint_id{};
-    bool has_orientation{};
   };
 
   struct Parameters {
-    std::string input_linear_segment_kinematics_topic{};
-    std::string input_tracker_kinematics_topic{};
+    std::string angular_segment_kinematics_topic{};
+    std::string linear_segment_kinematics_topic{};
     std::string output_topic{};
 
-    bool use_linear_segment_kinematics{};
-    bool use_tracker_kinematics{};
     bool publish_skeleton{};
     bool publish_tfs{};
 
@@ -84,7 +81,6 @@ class Converter : public rclcpp::Node {
   void addBoundingBoxes();
 
   void publish();
-  bool okToPublish() const;
   void publishSkeleton();
   void publishTfs();
 
@@ -94,15 +90,15 @@ class Converter : public rclcpp::Node {
       const std::string& name,
       const hiros::skeletons::types::KinematicState& ks) const;
 
+  void angularSegmentKinematicsCallback(
+      const xsens_mvn_driver::msg::AngularSegmentKinematics& msg);
   void linearSegmentKinematicsCallback(
       const xsens_mvn_driver::msg::LinearSegmentKinematics& msg);
-  void trackerKinematicsCallback(
-      const xsens_mvn_driver::msg::TrackerKinematics& msg);
 
+  rclcpp::Subscription<xsens_mvn_driver::msg::AngularSegmentKinematics>::
+      SharedPtr angular_segment_kinematics_sub_{};
   rclcpp::Subscription<xsens_mvn_driver::msg::LinearSegmentKinematics>::
       SharedPtr linear_segment_kinematics_sub_{};
-  rclcpp::Subscription<xsens_mvn_driver::msg::TrackerKinematics>::SharedPtr
-      tracker_kinematics_sub_{};
   rclcpp::Publisher<hiros_skeleton_msgs::msg::StampedSkeleton>::SharedPtr
       stamped_skeleton_pub_{};
   std::unique_ptr<tf2_ros::Buffer> tf_buffer_{};
@@ -112,10 +108,8 @@ class Converter : public rclcpp::Node {
   bool tf_configured_{false};
   Parameters params_{};
 
-  double latest_skeleton_time_{std::numeric_limits<double>::quiet_NaN()};
-
+  xsens_mvn_driver::msg::AngularSegmentKinematics angular_segment_kinematics_{};
   xsens_mvn_driver::msg::LinearSegmentKinematics linear_segment_kinematics_{};
-  xsens_mvn_driver::msg::TrackerKinematics tracker_kinematics_{};
   skeletons::types::Skeleton skeleton_{};
 };
 

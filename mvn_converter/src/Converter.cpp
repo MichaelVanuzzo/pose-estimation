@@ -7,8 +7,6 @@
 // Internal dependencies
 #include "mvn_converter/Converter.h"
 
-const double k_eps{0.001};
-
 hiros::mvn::Converter::Converter() : Node("hiros_mvn_converter") { start(); }
 
 hiros::mvn::Converter::~Converter() { stop(); }
@@ -49,15 +47,12 @@ void hiros::mvn::Converter::configure() {
 }
 
 void hiros::mvn::Converter::getParams() {
-  getParam("input_linear_segment_kinematics_topic",
-           params_.input_linear_segment_kinematics_topic);
-  getParam("input_tracker_kinematics_topic",
-           params_.input_tracker_kinematics_topic);
+  getParam("angular_segment_kinematics_topic",
+           params_.angular_segment_kinematics_topic);
+  getParam("linear_segment_kinematics_topic",
+           params_.linear_segment_kinematics_topic);
   getParam("output_topic", params_.output_topic);
 
-  getParam("use_linear_segment_kinematics",
-           params_.use_linear_segment_kinematics);
-  getParam("use_tracker_kinematics", params_.use_tracker_kinematics);
   getParam("publish_skeleton", params_.publish_skeleton);
   getParam("publish_tfs", params_.publish_tfs);
 
@@ -83,7 +78,7 @@ void hiros::mvn::Converter::parseJointsConfig() {
   for (const auto& joint : joints) {
     getParam(joint + ".id", id);
     getParam(joint + ".name", name);
-    params_.joint_names.emplace(id, name);
+    params_.joint_names.emplace(static_cast<long>(id), name);
   }
 }
 
@@ -95,34 +90,27 @@ void hiros::mvn::Converter::parseLinksConfig() {
   std::string name{};
   int parent_joint_id{};
   int child_joint_id{};
-  bool has_orientation{};
   for (const auto& link : links) {
     getParam(link + ".id", id);
     getParam(link + ".name", name);
     getParam(link + ".parent_joint_id", parent_joint_id);
     getParam(link + ".child_joint_id", child_joint_id);
-    getParam(link + ".has_orientation", has_orientation);
     params_.link_properties.push_back(
-        {id, name, parent_joint_id, child_joint_id, has_orientation});
+        {id, name, parent_joint_id, child_joint_id});
   }
 }
 
 void hiros::mvn::Converter::setupRosTopics() {
-  if (params_.use_linear_segment_kinematics) {
-    linear_segment_kinematics_sub_ =
-        create_subscription<xsens_mvn_driver::msg::LinearSegmentKinematics>(
-            params_.input_linear_segment_kinematics_topic, 10,
-            std::bind(&Converter::linearSegmentKinematicsCallback, this,
-                      std::placeholders::_1));
-  }
-
-  if (params_.use_tracker_kinematics) {
-    tracker_kinematics_sub_ =
-        create_subscription<xsens_mvn_driver::msg::TrackerKinematics>(
-            params_.input_tracker_kinematics_topic, 10,
-            std::bind(&Converter::trackerKinematicsCallback, this,
-                      std::placeholders::_1));
-  }
+  angular_segment_kinematics_sub_ =
+      create_subscription<xsens_mvn_driver::msg::AngularSegmentKinematics>(
+          params_.angular_segment_kinematics_topic, 10,
+          std::bind(&Converter::angularSegmentKinematicsCallback, this,
+                    std::placeholders::_1));
+  linear_segment_kinematics_sub_ =
+      create_subscription<xsens_mvn_driver::msg::LinearSegmentKinematics>(
+          params_.linear_segment_kinematics_topic, 10,
+          std::bind(&Converter::linearSegmentKinematicsCallback, this,
+                    std::placeholders::_1));
 
   if (params_.publish_skeleton) {
     stamped_skeleton_pub_ =
@@ -199,15 +187,18 @@ void hiros::mvn::Converter::fillSkeleton() {
 
   skeleton_.id = params_.skeleton_id;
   skeleton_.src_time =
-      params_.use_linear_segment_kinematics
-          ? rclcpp::Time{linear_segment_kinematics_.header.stamp}.seconds()
-          : rclcpp::Time{tracker_kinematics_.header.stamp}.seconds();
-  skeleton_.src_frame = params_.use_linear_segment_kinematics
-                            ? linear_segment_kinematics_.header.frame_id
-                            : tracker_kinematics_.header.frame_id;
+      rclcpp::Time{linear_segment_kinematics_.header.stamp}.seconds();
+  skeleton_.src_frame = linear_segment_kinematics_.header.frame_id;
 
   skeleton_.frame =
       params_.override_skeleton_frame ? params_.new_frame : skeleton_.src_frame;
+
+  if (linear_segment_kinematics_.segments.size() !=
+      angular_segment_kinematics_.segments.size()) {
+    RCLCPP_WARN_STREAM(get_logger(),
+                       "Linear and angular segment kinematics size mismatch!");
+    return;
+  }
 
   addMarkers();
   addLinks();
@@ -215,77 +206,50 @@ void hiros::mvn::Converter::fillSkeleton() {
 }
 
 void hiros::mvn::Converter::addMarkers() {
-  if (!params_.use_linear_segment_kinematics) {
-    return;
-  }
+  for (unsigned i{0}; i < linear_segment_kinematics_.segments.size(); ++i) {
+    const auto& lin_seg{linear_segment_kinematics_.segments.at(i)};
+    const auto& ang_seg{angular_segment_kinematics_.segments.at(i)};
 
-  for (const auto& segment : linear_segment_kinematics_.segments) {
-    auto joint_name{params_.joint_names.count(segment.id) > 0
-                        ? params_.joint_names.at(segment.id)
-                        : segment.name};
-
-    skeleton_.updMarker(skeletons::types::Marker(
-        static_cast<int>(segment.id), joint_name, 1.,
-        {skeletons::utils::toStruct(segment.position),
-         skeletons::utils::toStruct(segment.velocity),
-         skeletons::utils::toStruct(segment.acceleration)}));
+    skeleton_.updMarker(
+        {static_cast<int>(lin_seg.id),
+         params_.joint_names.count(lin_seg.id) > 0
+             ? params_.joint_names.at(lin_seg.id)
+             : lin_seg.name,
+         1.,
+         {{skeletons::utils::toStruct(lin_seg.position),
+           skeletons::utils::toStruct(ang_seg.orientation).normalize()},
+          {skeletons::utils::toStruct(lin_seg.velocity),
+           skeletons::utils::toStruct(ang_seg.velocity)},
+          {skeletons::utils::toStruct(lin_seg.acceleration),
+           skeletons::utils::toStruct(ang_seg.acceleration)}}});
   }
 
   skeleton_.max_markers = nMarkers();
 }
 
 void hiros::mvn::Converter::addLinks() {
-  if (params_.use_linear_segment_kinematics &&
-      !linear_segment_kinematics_.segments.empty()) {
-    for (const auto& link_prop : params_.link_properties) {
-      skeletons::types::KinematicState link_ks{};
+  for (const auto& link_prop : params_.link_properties) {
+    skeletons::types::KinematicState link_ks{};
 
-      if (skeleton_.hasMarker(link_prop.parent_joint_id)) {
-        const auto& parent_marker{
-            skeleton_.getMarker(link_prop.parent_joint_id)};
+    if (skeleton_.hasMarker(link_prop.parent_joint_id)) {
+      const auto& parent_marker{skeleton_.getMarker(link_prop.parent_joint_id)};
 
-        link_ks = parent_marker.center;
+      link_ks = parent_marker.center;
 
-        if (!link_prop.has_orientation) {
-          link_ks.pose.orientation = {std::numeric_limits<double>::quiet_NaN(),
-                                      std::numeric_limits<double>::quiet_NaN(),
-                                      std::numeric_limits<double>::quiet_NaN(),
-                                      std::numeric_limits<double>::quiet_NaN()};
-        }
+      if (skeleton_.hasMarker(link_prop.child_joint_id)) {
+        const auto& child_marker{skeleton_.getMarker(link_prop.child_joint_id)};
 
-        if (skeleton_.hasMarker(link_prop.child_joint_id)) {
-          const auto& child_marker{
-              skeleton_.getMarker(link_prop.child_joint_id)};
-
-          link_ks.pose.position = parent_marker.center.pose.position.lerp(
-              child_marker.center.pose.position, 0.5);
-        } else {
-          link_ks.pose.position = {std::numeric_limits<double>::quiet_NaN(),
-                                   std::numeric_limits<double>::quiet_NaN(),
-                                   std::numeric_limits<double>::quiet_NaN()};
-        }
+        link_ks.pose.position = parent_marker.center.pose.position.lerp(
+            child_marker.center.pose.position, 0.5);
+      } else {
+        link_ks.pose.position = {std::numeric_limits<double>::quiet_NaN(),
+                                 std::numeric_limits<double>::quiet_NaN(),
+                                 std::numeric_limits<double>::quiet_NaN()};
       }
-
-      skeleton_.updLink({link_prop.id, link_prop.name,
-                         link_prop.parent_joint_id, link_prop.child_joint_id,
-                         1., link_ks});
     }
-  }
 
-  if (params_.use_tracker_kinematics && !tracker_kinematics_.trackers.empty()) {
-    for (const auto& tracker : tracker_kinematics_.trackers) {
-      skeleton_.updLink(skeletons::types::Link{
-          static_cast<int>(tracker.segment_id +
-                           100),  // TODO: think about what to do for the ID
-          tracker.segment_name,
-          -1,
-          -1,
-          1.,
-          {skeletons::types::Pose{
-               skeletons::utils::toStruct(tracker.imu.orientation)},
-           skeletons::types::Velocity{
-               skeletons::utils::toStruct(tracker.imu.angular_velocity)}}});
-    }
+    skeleton_.updLink({link_prop.id, link_prop.name, link_prop.parent_joint_id,
+                       link_prop.child_joint_id, 1., link_ks});
   }
 
   skeleton_.max_links = nLinks();
@@ -296,19 +260,12 @@ void hiros::mvn::Converter::addBoundingBoxes() {
 }
 
 void hiros::mvn::Converter::publish() {
-  if (okToPublish()) {
-    toGlobalReferenceFrame();
-    publishSkeleton();
-    publishTfs();
-  }
+  toGlobalReferenceFrame();
+  publishSkeleton();
+  publishTfs();
 
-  latest_skeleton_time_ = skeleton_.time;
-}
-
-bool hiros::mvn::Converter::okToPublish() const {
-  return (!params_.use_linear_segment_kinematics ||
-          !params_.use_tracker_kinematics ||
-          (skeleton_.time - latest_skeleton_time_) > k_eps);
+  angular_segment_kinematics_.segments.clear();
+  linear_segment_kinematics_.segments.clear();
 }
 
 void hiros::mvn::Converter::publishSkeleton() {
@@ -322,14 +279,14 @@ void hiros::mvn::Converter::publishTfs() {
     for (const auto& marker : skeleton_.markers) {
       if (!skeletons::utils::isNaN(marker.center.pose)) {
         tf_broadcaster_->sendTransform(
-            ks2tf(skeleton_.frame + "_" + std::to_string(skeleton_.id) + "_m" +
+            ks2tf("s" + std::to_string(skeleton_.id) + "_m" +
                       std::to_string(marker.id),
                   marker.center));
       }
     }
     for (const auto& link : skeleton_.links) {
       if (!skeletons::utils::isNaN(link.center.pose)) {
-        tf_broadcaster_->sendTransform(ks2tf(skeleton_.frame + "_" +
+        tf_broadcaster_->sendTransform(ks2tf("s_" +
                                                  std::to_string(skeleton_.id) +
                                                  "_l" + std::to_string(link.id),
                                              link.center));
@@ -339,34 +296,20 @@ void hiros::mvn::Converter::publishTfs() {
 }
 
 unsigned int hiros::mvn::Converter::nMarkers() const {
-  return static_cast<unsigned int>(params_.joint_names.size());
+  return static_cast<unsigned int>(std::max(
+      params_.joint_names.size(), linear_segment_kinematics_.segments.size()));
 }
 
 unsigned int hiros::mvn::Converter::nLinks() const {
-  // TODO: test
-  auto link_prop_cnt{
-      std::count_if(params_.link_properties.begin(),
-                    params_.link_properties.end(), [&](const auto& e) {
-                      return (e.parent_joint_id >= 0 && e.child_joint_id >= 0);
-                    })};
-
-  // TODO: test
-  auto extra_link_cnt = std::count_if(
-      skeleton_.links.begin(), skeleton_.links.end(), [&](const auto& link) {
-        return (std::find_if(params_.link_properties.begin(),
-                             params_.link_properties.end(),
-                             [&](const auto& link_prop) {
-                               return link_prop.id == link.id;
-                             }) != params_.link_properties.end());
-      });
-
-  return static_cast<unsigned int>(link_prop_cnt + extra_link_cnt);
+  return static_cast<unsigned int>(
+      std::max(params_.link_properties.size(),
+               angular_segment_kinematics_.segments.size()));
 }
 
 geometry_msgs::msg::TransformStamped hiros::mvn::Converter::ks2tf(
     const std::string& t_name,
     const hiros::skeletons::types::KinematicState& t_ks) const {
-  geometry_msgs::msg::TransformStamped tf;
+  geometry_msgs::msg::TransformStamped tf{};
 
   tf.header.frame_id = skeleton_.frame;
   tf.header.stamp = rclcpp::Time{static_cast<long>(skeleton_.time * 1e9)};
@@ -382,6 +325,28 @@ geometry_msgs::msg::TransformStamped hiros::mvn::Converter::ks2tf(
   return tf;
 }
 
+void hiros::mvn::Converter::angularSegmentKinematicsCallback(
+    const xsens_mvn_driver::msg::AngularSegmentKinematics& msg) {
+  if (!rclcpp::ok()) {
+    stop();
+    exit(EXIT_FAILURE);
+  }
+
+  if (!msg.segments.empty()) {
+    angular_segment_kinematics_ = msg;
+
+    if (linear_segment_kinematics_.segments.empty()) {
+      return;
+    }
+
+    fillSkeleton();
+
+    if (configureGlobalFrameConverter()) {
+      publish();
+    }
+  }
+}
+
 void hiros::mvn::Converter::linearSegmentKinematicsCallback(
     const xsens_mvn_driver::msg::LinearSegmentKinematics& msg) {
   if (!rclcpp::ok()) {
@@ -392,27 +357,11 @@ void hiros::mvn::Converter::linearSegmentKinematicsCallback(
   if (!msg.segments.empty()) {
     linear_segment_kinematics_ = msg;
 
-    fillSkeleton();
-    linear_segment_kinematics_.segments.clear();
-
-    if (configureGlobalFrameConverter()) {
-      publish();
+    if (angular_segment_kinematics_.segments.empty()) {
+      return;
     }
-  }
-}
-
-void hiros::mvn::Converter::trackerKinematicsCallback(
-    const xsens_mvn_driver::msg::TrackerKinematics& msg) {
-  if (!rclcpp::ok()) {
-    stop();
-    exit(EXIT_FAILURE);
-  }
-
-  if (!msg.trackers.empty()) {
-    tracker_kinematics_ = msg;
 
     fillSkeleton();
-    tracker_kinematics_.trackers.clear();
 
     if (configureGlobalFrameConverter()) {
       publish();

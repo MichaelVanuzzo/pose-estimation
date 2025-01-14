@@ -26,11 +26,9 @@ def generate_launch_description():
         namespace='hiros',
         output='screen',
         parameters=[
-            {'input_linear_segment_kinematics_topic': '/input/topic/segments'},
-            {'input_tracker_kinematics_topic': '/input/topic/trackers'},
+            {'angular_segment_kinematics_topic': '/input/topic/angular_segments'},
+            {'linear_segment_kinematics_topic': '/input/topic/linear_segments'},
             {'output_topic': '/output/topic'},
-            {'use_linear_segment_kinematics': False},
-            {'use_tracker_kinematics': False},
             {'publish_skeleton': False},
             {'publish_tfs': False},
             {'publish_in_global_reference_frame': False},
