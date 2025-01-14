@@ -3,6 +3,7 @@
 ## Requirements
 
 This package has been tested on the following configurations:
+
 - **Operating Systems**: Ubuntu 22.04, Ubuntu 24.04
 - **ROS2 Versions**: Humble, Jazzy
 
@@ -14,6 +15,7 @@ This package has been tested on the following configurations:
 
 1. Download and install the [XSens MT Software for Linux](https://www.xsens.com/software-downloads) from the official website.
 2. Add the following line to your `~/.bashrc` file to configure the library path:
+
    ```bash
    export LD_LIBRARY_PATH=/usr/local/xsens/lib:$LD_LIBRARY_PATH
    ```
@@ -25,15 +27,18 @@ This package has been tested on the following configurations:
 The installation script provided in this package can also be used to set up the Azure Kinect (K4A) libraries. Follow these steps:
 
 1. Run the script with the `--k4a` flag:
+
    ```bash
    ./lib_installer.sh --k4a
    ```
+
 2. The script will:
    - Download the required Azure Kinect packages.
    - Install all necessary dependencies.
    - Configure the required **udev rules** for Azure Kinect devices.
 
 3. Verify the installation by running the following command in the terminal:
+
    ```bash
    k4abt_simple_3d_viewer
    ```
@@ -60,6 +65,7 @@ Run the script with the appropriate flags to install the desired libraries:
 - `--all`: Installs all supported libraries.
 
 Example:
+
 ```bash
 ./lib_installer.sh --all
 ```
@@ -67,8 +73,11 @@ Example:
 ---
 
 ### Notes
+
 - Ensure you have the necessary permissions to execute the script. If not, make it executable by running:
+
   ```bash
   chmod +x lib_installer.sh
   ```
+
 - For troubleshooting or additional details, refer to the documentation provided with the script.
