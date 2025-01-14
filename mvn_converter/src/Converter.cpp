@@ -286,7 +286,7 @@ void hiros::mvn::Converter::publishTfs() {
     }
     for (const auto& link : skeleton_.links) {
       if (!skeletons::utils::isNaN(link.center.pose)) {
-        tf_broadcaster_->sendTransform(ks2tf("s_" +
+        tf_broadcaster_->sendTransform(ks2tf("s" +
                                                  std::to_string(skeleton_.id) +
                                                  "_l" + std::to_string(link.id),
                                              link.center));
