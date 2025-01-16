@@ -43,6 +43,37 @@ The installation script provided in this package can also be used to set up the 
    k4abt_simple_3d_viewer
    ```
 
+4. Install `image_proc` for ROS2
+
+To use the **image_proc** package with ROS2 Humble/Jazzy, install it by running:
+
+```bash
+sudo apt install ros-humble-image-proc
+```
+
+```bash
+sudo apt install ros-jazzy-image-proc
+```
+
+---
+
+### 3. Install Apriltag Dependencies
+
+To enable the use of **Apriltag**, follow the steps below::
+
+1. Initialize and update the submodules in the repository:
+
+   ```bash
+   git submodule init
+   git submodule update
+   ```
+
+2. Install the additional dependencies required by Apriltag using the following command:
+
+   ```bash
+   rosdep install --from-paths src --ignore-src -r -y
+   ```
+
 ---
 
 ## `lib_installer.sh` Script Overview
