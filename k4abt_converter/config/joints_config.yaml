@@ -1,102 +1,133 @@
 /**:
   ros__parameters:
-    joints: ['j00', 'j01', 'j02', 'j03', 'j04', 'j05', 'j06', 'j07', 'j08', 'j09',
-             'j10', 'j11', 'j12', 'j13', 'j14', 'j15', 'j16', 'j17', 'j18', 'j19',
-             'j20', 'j21', 'j22', 'j23', 'j24', 'j25', 'j26', 'j27', 'j28', 'j29',
-             'j30', 'j31']
+    joints:
+      [
+        "j00",
+        "j01",
+        "j02",
+        "j03",
+        "j04",
+        "j05",
+        "j06",
+        "j07",
+        "j08",
+        "j09",
+        "j10",
+        "j11",
+        "j12",
+        "j13",
+        "j14",
+        "j15",
+        "j16",
+        "j17",
+        "j18",
+        "j19",
+        "j20",
+        "j21",
+        "j22",
+        "j23",
+        "j24",
+        "j25",
+        "j26",
+        "j27",
+        "j28",
+        "j29",
+        "j30",
+        "j31",
+      ]
     j00:
       id: 0
-      name: PELVIS
+      name: K4ABT_JOINT_PELVIS
     j01:
       id: 1
-      name: SPINE_NAVEL
+      name: K4ABT_JOINT_SPINE_NAVEL
     j02:
       id: 2
-      name: SPINE_CHEST
+      name: K4ABT_JOINT_SPINE_CHEST
     j03:
       id: 3
-      name: NECK
+      name: K4ABT_JOINT_NECK
     j04:
       id: 4
-      name: CLAVICLE_LEFT
+      name: K4ABT_JOINT_CLAVICLE_LEFT
     j05:
       id: 5
-      name: SHOULDER_LEFT
+      name: K4ABT_JOINT_SHOULDER_LEFT
     j06:
       id: 6
-      name: ELBOW_LEFT
+      name: K4ABT_JOINT_ELBOW_LEFT
     j07:
       id: 7
-      name: WRIST_LEFT
+      name: K4ABT_JOINT_WRIST_LEFT
     j08:
       id: 8
-      name: HAND_LEFT
+      name: K4ABT_JOINT_HAND_LEFT
     j09:
       id: 9
-      name: HANDTIP_LEFT
+      name: K4ABT_JOINT_HANDTIP_LEFT
     j10:
       id: 10
-      name: THUMB_LEFT
+      name: K4ABT_JOINT_THUMB_LEFT
     j11:
       id: 11
-      name: CLAVICLE_RIGHT
+      name: K4ABT_JOINT_CLAVICLE_RIGHT
     j12:
       id: 12
-      name: SHOULDER_RIGHT
+      name: K4ABT_JOINT_SHOULDER_RIGHT
     j13:
       id: 13
-      name: ELBOW_RIGHT
+      name: K4ABT_JOINT_ELBOW_RIGHT
     j14:
       id: 14
-      name: WRIST_RIGHT
+      name: K4ABT_JOINT_WRIST_RIGHT
     j15:
       id: 15
-      name: HAND_RIGHT
+      name: K4ABT_JOINT_HAND_RIGHT
     j16:
       id: 16
-      name: HANDTIP_RIGHT
+      name: K4ABT_JOINT_HANDTIP_RIGHT
     j17:
       id: 17
-      name: THUMB_RIGHT
+      name: K4ABT_JOINT_THUMB_RIGHT
     j18:
       id: 18
-      name: HIP_LEFT
+      name: K4ABT_JOINT_HIP_LEFT
     j19:
       id: 19
-      name: KNEE_LEFT
+      name: K4ABT_JOINT_KNEE_LEFT
     j20:
       id: 20
-      name: ANKLE_LEFT
+      name: K4ABT_JOINT_ANKLE_LEFT
     j21:
       id: 21
-      name: FOOT_LEFT
+      name: K4ABT_JOINT_FOOT_LEFT
     j22:
       id: 22
-      name: HIP_RIGHT
+      name: K4ABT_JOINT_HIP_RIGHT
     j23:
       id: 23
-      name: KNEE_RIGHT
+      name: K4ABT_JOINT_KNEE_RIGHT
     j24:
       id: 24
-      name: ANKLE_RIGHT
+      name: K4ABT_JOINT_ANKLE_RIGHT
     j25:
       id: 25
-      name: FOOT_RIGHT
+      name: K4ABT_JOINT_FOOT_RIGHT
     j26:
       id: 26
-      name: HEAD
+      name: K4ABT_JOINT_HEAD
     j27:
       id: 27
-      name: NOSE
+      name: K4ABT_JOINT_NOSE
     j28:
       id: 28
-      name: EYE_LEFT
+      name: K4ABT_JOINT_EYE_LEFT
     j29:
       id: 29
-      name: EAR_LEFT
+      name: K4ABT_JOINT_EAR_LEFT
     j30:
       id: 30
-      name: EYE_RIGHT
+      name: K4ABT_JOINT_EYE_RIGHT
     j31:
       id: 31
-      name: EAR_RIGHT
+      name: K4ABT_JOINT_EAR_RIGHT
