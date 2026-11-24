@@ -1,3 +1,7 @@
+// Original package by Mattia Guidolin (Hi-ROS), licensed under Apache-2.0.
+// Modified by Michael Vanuzzo: adapted subscriptions to xsens_mvn_driver
+// AngularSegmentKinematics / LinearSegmentKinematics messages and added frame override parameters.
+
 // ROS dependencies
 #include "tf2_geometry_msgs/tf2_geometry_msgs.hpp"
 

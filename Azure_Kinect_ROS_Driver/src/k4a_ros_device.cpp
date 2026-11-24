@@ -1,5 +1,6 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
+// Adapted for ROS 2 Humble/Jazzy by Mattia Guidolin.
 
 // Associated header
 //

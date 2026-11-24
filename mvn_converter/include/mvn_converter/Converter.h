@@ -1,3 +1,7 @@
+// Original package by Mattia Guidolin (Hi-ROS), licensed under Apache-2.0.
+// Modified by Michael Vanuzzo: adapted subscriptions to xsens_mvn_driver
+// AngularSegmentKinematics / LinearSegmentKinematics messages and added frame override parameters.
+
 #ifndef hiros_mvn_converter_Converter_h
 #define hiros_mvn_converter_Converter_h
 

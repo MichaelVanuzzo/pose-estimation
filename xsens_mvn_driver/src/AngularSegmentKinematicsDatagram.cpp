@@ -113,8 +113,8 @@ void xsens::mvn::AngularSegmentKinematicsDatagram::printData() const
               << "(";
     std::cout << "re: " << data_.at(i).segment_orien[0] << ", ";
     std::cout << "i: " << data_.at(i).segment_orien[1] << ", ";
-    std::cout << "j: " << data_.at(i).segment_orien[1] << ", ";
-    std::cout << "k: " << data_.at(i).segment_orien[2] << ")" << std::endl;
+    std::cout << "j: " << data_.at(i).segment_orien[2] << ", ";
+    std::cout << "k: " << data_.at(i).segment_orien[3] << ")" << std::endl;
 
     // Angular Velocity
     std::cout << "Angular velocity: "

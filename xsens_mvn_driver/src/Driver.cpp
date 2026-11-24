@@ -392,7 +392,7 @@ void xsens::mvn::Driver::publishJointAngles()
     auto message = xsens_mvn_driver::msg::JointAngles();
     auto message_element = xsens_mvn_driver::msg::JointAngle();
 
-    std::size_t idx = 0; // TODO
+    std::size_t idx = 0;
     for (const auto& joint : std::dynamic_pointer_cast<xsens::mvn::JointAnglesDatagram>(datagram_)->getData()) {
       message_element.name = joints_names_.count(++idx) > 0 ? joints_names_.at(idx) : "joint_" + std::to_string(idx);
       message_element.abd = static_cast<double>(joint.rotation.at(0));
