@@ -1,0 +1,15 @@
+# Build and temporary artifacts
+build/
+install/
+log/
+.tmp_lib_installer/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+*~

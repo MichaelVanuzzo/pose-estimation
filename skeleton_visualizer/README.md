@@ -1,6 +1,6 @@
 # Hi-ROS Skeleton Visualizer
 
-This ROS package allows to visualize a Skeleton in RViz.
+ROS 2 package to visualize a Skeleton in RViz.
 
 
 ## Dependencies
@@ -16,6 +16,7 @@ This ROS package allows to visualize a Skeleton in RViz.
 | `alpha`                      | Alpha of the visualized skeletons                                             |
 | `input_topic`                | Name of the input Skeleton topic                                              |
 | `output_topic`               | Name of the output MarkerArray topic                                          |
+| `publish_tfs`                | Set if skeleton link transforms should be published as ROS TFs                |
 
 
 ## Usage

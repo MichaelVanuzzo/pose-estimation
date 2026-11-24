@@ -3,10 +3,14 @@
 <package format="3">
   <name>skeleton_aligner</name>
   <version>0.0.0</version>
-  <description>Test package for data alignment of multi-source skeleton data</description>
+  <description>ROS 2 package for alignment of multi-source skeleton data</description>
   <maintainer email="paride.gnesotto@studenti.unipd.it">parideg</maintainer>
   <maintainer email="mattia.guidolin@unipd.it">mguidolin</maintainer>
   <license>Apache-2.0</license>
+
+  <url type="repository">https://github.com/Human-Digital-Twin/skeleton_aligner</url>
+  <author email="paride.gnesotto@studenti.unipd.it">Paride Gnesotto</author>
+  <author email="mattia.guidolin@unipd.it">Mattia Guidolin</author>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 

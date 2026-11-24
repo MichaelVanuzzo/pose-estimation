@@ -5,11 +5,12 @@
 <package format="3">
   <name>hiros_skeleton_msgs</name>
   <version>0.1.0</version>
-  <description>Hi-ROS mantained skeleton_msgs package</description>
+  <description>Hi-ROS maintained skeleton_msgs package</description>
   <maintainer email="mattia.guidolin@unipd.it">mguidolin @ Hi-ROS</maintainer>
   <license>Apache License 2.0</license>
 
-  <url type="website">https://github.com/hiros-unipd</url>
+  <url type="website">https://github.com/HiROS-unipd</url>
+  <url type="repository">https://github.com/HiROS-unipd/skeleton_msgs</url>
   <author email="mattia.guidolin@unipd.it">Mattia Guidolin</author>
 
   <buildtool_depend>ament_cmake</buildtool_depend>

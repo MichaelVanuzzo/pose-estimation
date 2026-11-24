@@ -1,6 +1,6 @@
 # Hi-ROS Skeleton Publisher
 
-Extracts and publish a single [Skeleton](https://github.com/hiros-unipd/skeleton_msgs) from a [SkeletonGroup](https://github.com/hiros-unipd/skeleton_msgs).
+Extracts and publishes a single [Skeleton](https://github.com/HiROS-unipd/skeleton_msgs) from a [SkeletonGroup](https://github.com/HiROS-unipd/skeleton_msgs).
 
 | Criterion      | Description                                                  |
 | -------------- | ------------------------------------------------------------ |
@@ -32,6 +32,8 @@ Extracts and publish a single [Skeleton](https://github.com/hiros-unipd/skeleton
 | `frame`        | Used for `closest_to`                                        |
 | `idx`          | Used for `at_pos`                                            |
 | `ids`          | Used for `among_ids`                                         |
+| `publish_tfs`  | Set if marker and link transforms should be published as TFs |
+| `skeleton_id`  | Optional override ID for the published skeleton (`-1` keeps original) |
 
 
 ## Usage

@@ -6,11 +6,11 @@
 <package format="2">
   <name>azure_kinect_ros_driver</name>
   <version>0.9.0</version>
-  <description>The Azure Kinect Sensor Driver for ROS.</description>
-  <maintainer email="stalldri@microsoft.com">Stuart Alldritt</maintainer>
+  <description>The Azure Kinect Sensor Driver for ROS 2.</description>
+  <maintainer email="mattia.guidolin@unipd.it">Mattia Guidolin</maintainer>
   <author email="stalldri@microsoft.com">Stuart Alldritt</author>
   <license>MIT</license>
-  <!-- <url type="website">http://wiki.ros.org/azure_kinect_ros_driver</url> -->
+  <url type="repository">https://github.com/microsoft/Azure_Kinect_ROS_Driver</url>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 

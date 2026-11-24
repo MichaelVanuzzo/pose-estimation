@@ -1,6 +1,6 @@
 # Hi-ROS K4ABT Converter
 
-Convert the body poses estimated by the [Microsoft Azure Kinect ROS Driver](https://github.com/microsoft/Azure_Kinect_ROS_Driver), published as [MarkerArray](http://docs.ros.org/en/noetic/api/visualization_msgs/html/msg/MarkerArray.html) messages, into [SkeletonGroup](https://github.com/hiros-unipd/skeleton_msgs) messages.
+Convert the body poses estimated by the [Microsoft Azure Kinect ROS Driver](https://github.com/microsoft/Azure_Kinect_ROS_Driver), published as [MarkerArray](https://docs.ros.org/en/humble/p/visualization_msgs/msg/MarkerArray.html) messages, into [SkeletonGroup](https://github.com/HiROS-unipd/skeleton_msgs) messages.
 
 
 ## Dependencies
@@ -25,3 +25,6 @@ Convert the body poses estimated by the [Microsoft Azure Kinect ROS Driver](http
 ```
 ros2 launch hiros_k4abt_converter default.launch.py
 ```
+
+## Origin & Modifications
+Original package by Mattia Guidolin ([Hi-ROS](https://github.com/HiROS-unipd)), released under the Apache License 2.0 ([LICENSE](LICENSE)). Configuration files (`config/joints_config.yaml` and `config/links_config.yaml`) refactored for readability by Michael Vanuzzo.

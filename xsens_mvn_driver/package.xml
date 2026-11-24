@@ -3,8 +3,9 @@
 <package format="3">
   <name>xsens_mvn_driver</name>
   <version>0.0.0</version>
-  <description>node to read data from xsens</description>
-  <maintainer email="michaelvanuzzo@gmail.com">Utente</maintainer>
+  <description>ROS 2 driver node to stream motion capture data from Xsens MVN</description>
+  <maintainer email="michaelvanuzzo@gmail.com">MichaelVanuzzo</maintainer>
+  <author email="michaelvanuzzo@gmail.com">Michael Vanuzzo</author>
   <license>Apache License 2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
