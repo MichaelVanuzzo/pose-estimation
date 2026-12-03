@@ -1,6 +1,6 @@
 # pose-estimation
 
-Collection of ROS 2 sensor drivers, skeleton converters, alignment tools, camera calibration nodes, and visualization packages used for human pose estimation in the [**RT-HMP**](https://github.com/MichaelVanuzzo/rt-hmp) (Real-Time Human Motion Prediction) framework.
+Collection of ROS 2 sensor drivers, skeleton converters, alignment tools, AprilTag detection, and visualization packages used for human pose estimation in the [**RT-HMP**](https://github.com/MichaelVanuzzo/rt-hmp) (Real-Time Human Motion Prediction) framework.
 
 ## Included Packages & Provenance
 
@@ -12,7 +12,6 @@ Collection of ROS 2 sensor drivers, skeleton converters, alignment tools, camera
 | [`skeleton_publisher`](skeleton_publisher/README.md) | `hiros_skeleton_publisher` | Mattia Guidolin ([Hi-ROS](https://github.com/HiROS-unipd)) | Apache-2.0 | Unmodified |
 | [`k4abt_converter`](k4abt_converter/README.md) | `hiros_k4abt_converter` | Mattia Guidolin ([Hi-ROS](https://github.com/HiROS-unipd)) | Apache-2.0 | Modified (`config/joints_config.yaml` and `config/links_config.yaml` refactored) |
 | [`mvn_converter`](mvn_converter/README.md) | `hiros_mvn_converter` | Mattia Guidolin ([Hi-ROS](https://github.com/HiROS-unipd)) | Apache-2.0 | Modified (adapted to `xsens_mvn_driver` `AngularSegmentKinematics` / `LinearSegmentKinematics` and added `override_skeleton_frame`) |
-| [`apriltag_calibration`](apriltag_calibration/README.md) | `hiros_apriltag_calibration` | Mattia Guidolin ([Hi-ROS](https://github.com/HiROS-unipd)) | Apache-2.0 | Modified (replaced custom `.srv` files with `std_srvs/srv/Trigger` and cleaned console logs) |
 | [`skeleton_aligner`](skeleton_aligner/README.md) | `skeleton_aligner` | Paride Gnesotto, Mattia Guidolin ([`Human-Digital-Twin/skeleton_aligner`](https://github.com/Human-Digital-Twin/skeleton_aligner)) | Apache-2.0 | Unmodified |
 | [`Azure_Kinect_ROS_Driver`](Azure_Kinect_ROS_Driver/README.md) | `azure_kinect_ros_driver` | Microsoft Corp. ([`microsoft/Azure_Kinect_ROS_Driver`](https://github.com/microsoft/Azure_Kinect_ROS_Driver)), adapted by Mattia Guidolin | MIT | Adapted for ROS 2 Humble and Jazzy (`cv_bridge.h` / `cv_bridge.hpp` compatibility) |
 | `apriltag_ros` *(submodule)* | `apriltag_ros` | Christian Rauch ([`christianrauch/apriltag_ros`](https://github.com/christianrauch/apriltag_ros)) | MIT | Unmodified (pinned submodule) |
@@ -24,15 +23,9 @@ This repository provides the core ROS 2 nodes and message definitions. For compl
 
 - Xsens MVN and Azure Kinect pose estimation (standalone or combined with `skeleton_aligner`),
 - ROS 2 bag recording and replay for Xsens MVN, and
-- Multi-camera / robot AprilTag calibration (master/slave launch files and `start_acquisition` / `stop_acquisition` services),
+- AprilTag detection launch files for external multi-camera / robot extrinsic calibration,
 
 see the companion [**`pose-estimation-launch`**](https://github.com/MichaelVanuzzo/pose-estimation-launch) repository.
-
-To republish a previously saved AprilTag camera calibration (`config/camera_poses.yaml` inside `hiros_apriltag_calibration`) as static TFs without recalibrating, run:
-
-```bash
-ros2 launch hiros_apriltag_calibration tf_publisher.launch.py
-```
 
 For individual node parameters and standalone launch files, refer to each sub-package's `README.md` linked in the table above.
 
